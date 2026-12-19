@@ -1,0 +1,4 @@
+<!-- Use the status as a CSS class and render the readable label; hide the decorative dot from assistive technology. -->
+<span class="badge" [class]="status">
+  <span class="dot" aria-hidden="true"></span>{{ labels[status] }}
+</span>

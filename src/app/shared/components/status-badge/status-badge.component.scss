@@ -1,0 +1,8 @@
+// Shared pill shape for every status; only semantic colors differ.
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 30px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+// Small indicator inherits text color; label communicates the status without relying on color.
+.dot { display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+// Map each domain status to a distinct, readable background and text color.
+.pending { background: #edf0f4; color: #475569; }
+.in_progress { background: #fff4d6; color: #92400e; }
+.completed { background: #e6f5ed; color: #166534; }

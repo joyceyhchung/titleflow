@@ -1,0 +1,35 @@
+<!-- Semantic table with horizontally scrollable container for narrow viewports. -->
+<div class="table-container">
+  <table aria-label="Title search orders">
+    <thead>
+    <tr>
+      <th scope="col">Order ID</th><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Created</th><th scope="col">Status</th><th scope="col">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Track by stable order ID so Angular can reuse DOM rows after a refresh. -->
+      @for (order of orders; track order.id) {
+        <tr>
+          <td class="order-id">{{ order.id }}</td>
+          <td><strong>{{ order.address }}</strong><div class="location">{{ order.county }}, {{ order.state }} {{ order.zipCode }}</div></td>
+          <td class="property-type">{{ order.propertyType }}</td>
+          <!-- Use DatePipe with UTC to avoid local-time changes to the displayed date. -->
+          <td class="date">{{ order.createdAt | date:'MMM d, yyyy':'UTC' }}</td>
+          <td><app-status-badge [status]="order.status" /></td>
+          <td>
+            <!-- Completed orders have no transition action; pending and in-progress use the next step. -->
+            @if (order.status !== 'completed') {
+              <button class="secondary action" [disabled]="saving" (click)="advanceStatus(order)"
+                      [attr.aria-label]="(order.status === 'pending' ? 'Start ' : 'Complete ') + order.id">
+                {{ order.status === 'pending' ? 'Start' : 'Complete' }}
+              </button>
+            } @else { <span class="location">—</span> }
+          </td>
+        </tr>
+      } @empty {
+        <!-- The empty branch is distinct from the parent loading/error states. -->
+        <tr><td colspan="6" class="empty-state">No matching orders found.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

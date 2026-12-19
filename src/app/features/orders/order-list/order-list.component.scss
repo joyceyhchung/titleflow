@@ -1,0 +1,15 @@
+// Constrain horizontal overflow to the table, not the entire page.
+.table-container { overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+// Set a minimum readable width; the wrapper scrolls when needed.
+table { width: 100%; border-collapse: collapse; text-align: left; min-width: 730px; }
+th { background: #f8faf9; font-size: 12px; font-weight: 600; color: var(--color-muted); }
+th, td { padding: 18px 16px; border-bottom: 1px solid var(--color-border); }
+td { font-size: 14px; }
+tr:last-child td { border-bottom: 0; }
+.location { font-size: 12px; color: var(--color-muted); margin-top: 5px; }
+.order-id { color: var(--color-primary); font-weight: 650; white-space: nowrap; }
+.date { white-space: nowrap; }
+.property-type { text-transform: capitalize; }
+.action { padding: 7px 11px; }
+// Use a dedicated cell for successful searches with no matching rows.
+.empty-state { text-align: center; padding: 48px; color: var(--color-muted); }

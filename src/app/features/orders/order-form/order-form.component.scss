@@ -1,0 +1,13 @@
+// Use brand-neutral surface and border tokens for the form.
+.form-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
+h2 { margin: 0 0 22px; font-size: 19px; }
+form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+// Pair related fields on wide viewports.
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { font-size: 13px; font-weight: 600; }
+// Make validation messages distinct from regular labels.
+.error { color: #b91c1c; font-size: 12px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--color-border); padding-top: 20px; margin-top: 5px; }
+// Collapse paired fields into one column on narrow screens.
+@media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }

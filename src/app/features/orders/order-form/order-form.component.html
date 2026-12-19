@@ -1,0 +1,69 @@
+<section class="form-card" aria-labelledby="create-title">
+  <h2 id="create-title">Create title search order</h2>
+  <!-- Bind controls to the reactive form and delegate submission to the component. -->
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <!-- Show errors only after interaction or an attempted submit marks controls touched. -->
+    <div class="field">
+      <label for="address">Property address</label>
+      <input id="address" formControlName="address" placeholder="124 Park Avenue" required [attr.aria-invalid]="form.controls.address.touched && form.controls.address.invalid" />
+      @if (form.controls.address.touched && form.controls.address.invalid) {
+        <span class="error">Enter a valid property address.</span>
+      }
+    </div>
+    <!-- Group related address fields; labels and IDs support keyboard and screen reader users. -->
+    <div class="form-row">
+      <div class="field">
+        <label for="state">State</label>
+        <select id="state" formControlName="state" required>
+          <option value="">Select state</option>
+          <option value="NY">New York</option>
+          <option value="NJ">New Jersey</option>
+          <option value="CT">Connecticut</option>
+        </select>
+        @if (form.controls.state.touched && form.controls.state.invalid) {
+          <span class="error">State is required.</span>
+        }
+      </div>
+      <div class="field">
+        <label for="county">County</label>
+        <input id="county" formControlName="county" placeholder="Bergen" required />
+        @if (form.controls.county.touched && form.controls.county.invalid) {
+          <span class="error">County is required.</span>
+        }
+      </div>
+    </div>
+    <!-- Keep ZIP as a text value so leading zeros survive; the component validates format. -->
+    <div class="form-row">
+      <div class="field">
+        <label for="zipCode">ZIP code</label>
+        <input id="zipCode" formControlName="zipCode" inputmode="numeric" maxlength="5" placeholder="07024" required />
+        @if (form.controls.zipCode.touched && form.controls.zipCode.invalid) {
+          <span class="error">Enter a valid five-digit ZIP code.</span>
+        }
+      </div>
+      <div class="field">
+        <label for="propertyType">Property type</label>
+        <select id="propertyType" formControlName="propertyType">
+          <option value="residential">Residential</option>
+          <option value="commercial">Commercial</option>
+        </select>
+      </div>
+    </div>
+    <!-- Render parcel input only for commercial orders; the group validator enforces the rule. -->
+    @if (form.controls.propertyType.value === 'commercial') {
+      <div class="field">
+        <label for="parcelNumber">Parcel number</label>
+        <input id="parcelNumber" formControlName="parcelNumber" aria-required="true"
+               [attr.aria-invalid]="form.hasError('parcelRequired') && form.controls.parcelNumber.touched" />
+        @if (form.hasError('parcelRequired') && form.controls.parcelNumber.touched) {
+          <span class="error">Parcel number is required for commercial properties.</span>
+        }
+      </div>
+    }
+    <!-- Disable both actions during a write; the parent determines whether saving succeeded. -->
+    <div class="actions">
+      <button type="button" class="secondary" [disabled]="saving" (click)="cancelled.emit()">Cancel</button>
+      <button type="submit" [disabled]="saving">{{ saving ? 'Creating...' : 'Create order' }}</button>
+    </div>
+  </form>
+</section>
