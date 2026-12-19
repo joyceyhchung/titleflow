@@ -1,0 +1,36 @@
+// Page shell uses shared theme tokens so switching brands cascades through the UI.
+.app-shell { min-height: 100vh; background: var(--color-background); color: var(--color-text); }
+.header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.header-inner { height: 72px; max-width: 1240px; margin: auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 21px; letter-spacing: -.6px; font-weight: 700; }
+.logo { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: white; background: var(--color-primary); font-weight: 700; }
+main { max-width: 1240px; margin: 0 auto; padding: 44px 28px; }
+.page-heading { margin-bottom: 28px; }
+h1 { font-size: 36px; margin: 0; letter-spacing: -1.5px; font-weight: 700; }
+p { color: var(--color-muted); margin: 9px 0 0; font-size: 14px; }
+// Three equal metric cards on desktop.
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 40px; }
+.metric-card { background: var(--color-surface); border: 1px solid var(--color-border); padding: 22px 25px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 13px; min-height: 120px; }
+.metric-card span { color: var(--color-muted); font-size: 14px; font-weight: 500; }
+.metric-card strong { font-size: 38px; letter-spacing: -1.4px; font-variant-numeric: tabular-nums; }
+.metric-progress { color: #a65a09; }
+.metric-completed { color: #18794e; }
+// Order actions and search controls sit above the results.
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.toolbar h2 { font-size: 21px; letter-spacing: -.5px; margin: 0; }
+.search-bar { display: flex; gap: 10px; margin-bottom: 16px; align-items: center; }
+.search-bar input { width: 100%; max-width: 440px; }
+// Style request feedback as a consistent surface without shifting surrounding controls.
+.loading, .error-message { padding: 26px; border-radius: var(--radius); margin-bottom: 16px; background: var(--color-surface); border: 1px solid var(--color-border); }
+.error-message { border-color: #fecaca; color: #b91c1c; }
+.error-message p { margin-bottom: 14px; color: inherit; }
+.result-count { margin: 12px 0 0; font-size: 12px; }
+// Stack cards and actions on small screens.
+@media (max-width: 650px) {
+  .metrics { grid-template-columns: 1fr; gap: 10px; }
+  .metric-card { min-height: 90px; padding: 16px 20px; }
+  .metric-card strong { font-size: 30px; }
+  .toolbar { align-items: flex-start; flex-direction: column; }
+  main { padding: 26px 16px; }
+  .header-inner { padding: 0 16px; }
+}

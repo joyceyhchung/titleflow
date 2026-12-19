@@ -1,0 +1,69 @@
+<!-- Bind the theme attribute to component state; shared CSS tokens inherit from this wrapper. -->
+<div class="app-shell" [attr.data-theme]="alternateTheme() ? 'alternate' : 'default'">
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand"><div class="logo" aria-hidden="true">T</div><span>TitleFlow</span></div>
+      <button class="secondary theme-button" (click)="toggleTheme()" [attr.aria-pressed]="alternateTheme()">Switch theme</button>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1>Overview</h1>
+        <p>Manage and track property title searches.</p>
+      </div>
+    </div>
+    <!-- Display global counts, using a dash for loading/error rather than misleading zeroes. -->
+    <section class="metrics" aria-label="Order metrics">
+      <article class="metric-card">
+        <span>Total orders</span>
+        <strong>{{ store.loading() || store.error() ? '—' : store.totalOrders() }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>In progress</span>
+        <strong class="metric-progress">{{ store.loading() || store.error() ? '—' : store.inProgressOrders() }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>Completed</span>
+        <strong class="metric-completed">{{ store.loading() || store.error() ? '—' : store.completedOrders() }}</strong>
+      </article>
+    </section>
+    <section aria-labelledby="orders-title">
+      <!-- Control form visibility; disable the toggle during a save. -->
+      <div class="toolbar">
+        <h2 id="orders-title">Title search orders</h2>
+        <button (click)="toggleForm()" [disabled]="store.saving()" [attr.aria-expanded]="showForm()">
+          {{ showForm() ? 'Close form' : '+ New order' }}
+        </button>
+      </div>
+      <!-- Show write errors independently of the search request state. -->
+      @if (store.mutationError()) { <div class="error-message" role="alert">{{ store.mutationError() }}</div> }
+      <!-- Instantiate the form only when open; inputs flow down, typed events flow back up. -->
+      @if (showForm()) {
+        <app-order-form [saving]="store.saving()" (orderCreated)="createOrder($event)" (cancelled)="closeForm()" />
+      }
+      <!-- Use a template reference for immediate input; the store debounces the request. -->
+      <div class="search-bar">
+        <input #searchInput type="search" aria-label="Search title orders"
+               [value]="query()" placeholder="Search address, order ID or county..."
+               (input)="setQuery(searchInput.value)" />
+        @if (query()) {
+          <button class="secondary" (click)="setQuery('')">Clear search</button>
+        }
+      </div>
+      <!-- Render exactly one request state: loading, retryable error, or results. -->
+      @if (store.loading()) {
+        <div class="loading" role="status">Loading orders...</div>
+      } @else if (store.error()) {
+        <div class="error-message" role="alert">
+          <p>{{ store.error() }}</p>
+          <button (click)="store.refresh()">Retry</button>
+        </div>
+      } @else {
+        <!-- Pass filtered records and saving state to the list; receive status change events. -->
+        <app-order-list [orders]="store.orders()" [saving]="store.saving()" (statusChanged)="updateStatus($event)" />
+        <p class="result-count" role="status">{{ store.orders().length }} {{ store.orders().length === 1 ? 'order' : 'orders' }} shown</p>
+      }
+    </section>
+  </main>
+</div>
