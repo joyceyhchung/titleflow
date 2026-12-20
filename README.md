@@ -1,59 +1,58 @@
-# Titleflow
+# TitleFlow
+# NOTE: This was created with the help of AI to demonstrate technical and architectural capability to Pippin Title.
+#   Future enhancements for discussion can be found in Github Issues.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A small Angular 22.3.4 title search order dashboard using fictional property data.
 
-## Development server
+## Getting started
 
-To start a local development server, run:
+Prerequisites: Node.js 24.15 or newer in the 24.x series (recommended; compatible alternatives are Node.js 22.22.3+ in the 22.x series or 26+), npm, and an optional local Chrome/Chromium installation for Karma.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+To RUN:
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open http://localhost:4200/orders. No real API, credentials, or database are needed.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+To TEST the following Test Suite:
+order.service.spec.ts
+order-store.service.spec.ts
+order-form.component.spec.ts
+app.spec.ts
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## Features
 
-For end-to-end (e2e) testing, run:
+- Order overview with global metrics, debounced search across orders, loading/error/empty states.
+- Typed Reactive Forms, including ZIP code and conditional commercial parcel validation.
+- Status workflow: pending → in progress → completed; invalid transitions rejected by the mock service.
+- Two brand themes using shared tokens, reusable status badges, accessible native controls and responsive layout.
+- Jasmine unit tests and Playwright end-to-end tests.
 
-```bash
-ng e2e
+## Architecture
+
+```text
+Dashboard (container)
+  ├── Form (validates + emits typed creation request)
+  ├── List (renders records + emits typed status change)
+  │    └── StatusBadge (reusable presentational component)
+  └── OrderStoreService (RxJS + computed Signals)
+       └── OrderService (mock asynchronous API)
+            └── TitleOrder, API request/response types
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- **RxJS:** debounceTime and distinctUntilChanged limit redundant searches; switchMap cancels stale mock requests; catchError keeps the query stream alive.
+- **Signals:** toSignal bridges query state into the UI; computed derives metrics.
+- **Data access:** the mock service exposes asynchronous Observable contracts; it can be replaced with HttpClient without changing its consumers. Global counts are intentionally independent of filters.
+- **UI:** standalone and lazy-loaded dashboard, OnPush presentation, tracked table rows, CSS custom properties for branding.
+- **Validation:** TypeScript and typed forms constrain client-side values, while cross-field validators model a business rule. Backend validation would still be required.
 
-## Additional Resources
+## Scope and production next steps
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Data resets on reload and is entirely fictional. No live title search, authentication, or persistent storage is implemented. The three state choices are illustrative; no actual property/ZIP lookup is performed. A production implementation would add OAuth/OIDC, server-side RBAC and tenant isolation, runtime response validation, server-enforced business validation, pagination, real persistence, live updates, monitoring, and CI quality gates.
