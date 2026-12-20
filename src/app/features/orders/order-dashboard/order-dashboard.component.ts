@@ -1,5 +1,5 @@
 // Component to connect components to the store
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { OrderStoreService } from '../services/order-store.service';
 import { OrderListComponent } from '../order-list/order-list.component';
 import { OrderFormComponent } from '../order-form/order-form.component';
@@ -13,7 +13,6 @@ import { CreateOrderRequest, OrderStatus } from '../../../core/models/order.mode
   imports: [OrderListComponent, OrderFormComponent],
   templateUrl: './order-dashboard.component.html',
   styleUrl: './order-dashboard.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OrderDashboardComponent {
   // Inject the shared store and expose it to the template for reactive reads.

@@ -1,5 +1,5 @@
 // Component to collect and validate order information
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { ReactiveFormsModule, NonNullableFormBuilder, Validators, ValidatorFn } from '@angular/forms';
 import { CreateOrderRequest, PropertyType } from '../../../core/models/order.model';
 
@@ -27,7 +27,6 @@ export const nonBlankValidator: ValidatorFn = control =>
   imports: [ReactiveFormsModule],
   templateUrl: './order-form.component.html',
   styleUrl: './order-form.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OrderFormComponent {
   // NonNullableFormBuilder keeps string controls typed as strings rather than string | null.

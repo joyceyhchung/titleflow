@@ -125,7 +125,6 @@ export class OrderStoreService {
     this.savingState.set(true);
     this.clearMutationError();
     try {
-      // Wait for the API to finish. The service has committed its in-memory change on success.
       await action();
       // Reload the current search and global metrics from the source of truth.
       this.refresh();

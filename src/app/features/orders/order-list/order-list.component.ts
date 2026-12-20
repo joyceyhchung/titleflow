@@ -1,6 +1,6 @@
 // Component to render order records and emit status changes
 
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { TitleOrder, OrderStatus } from '../../../core/models/order.model';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
@@ -12,8 +12,7 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
   standalone: true,
   imports: [DatePipe, StatusBadgeComponent],
   templateUrl: './order-list.component.html',
-  styleUrl: './order-list.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './order-list.component.scss'
 })
 export class OrderListComponent {
   // Require the parent to provide the list; mark the array read-only to discourage mutation.
